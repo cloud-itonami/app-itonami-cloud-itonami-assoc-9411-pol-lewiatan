@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-pol-lewiatan
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.pollewiatanindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-pol-lewiatan")
+  (:iri-base "https://itonami.cloud/ns/pol-lewiatan-industry-rule-catalog#")
+
+  (class :pol-lewiatan-industry-rule-catalog/IndustryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:pol-lewiatan-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :pol-lewiatan-industry-rule-catalog/entityId)
+    (:required [:pol-lewiatan-industry-rule-catalog/entityId :pol-lewiatan-industry-rule-catalog/ruleCode :pol-lewiatan-industry-rule-catalog/ruleTitle :pol-lewiatan-industry-rule-catalog/ruleCategory :pol-lewiatan-industry-rule-catalog/isicCode :pol-lewiatan-industry-rule-catalog/iso3166Country :pol-lewiatan-industry-rule-catalog/effectiveDate])
+    (:invariant "verified == true implies exists(provenanceRecords) > 0")
+    (:meaning "Enforces that every IndustryRule must have at least one SourceProvenance link before being marked verified."))
+
+  (class :pol-lewiatan-industry-rule-catalog/SourceProvenance
+    (:extends [:kotoba/Resource])
+    (:implements [:pol-lewiatan-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :pol-lewiatan-industry-rule-catalog/entityId)
+    (:required [:pol-lewiatan-industry-rule-catalog/entityId :pol-lewiatan-industry-rule-catalog/sourceUrl :pol-lewiatan-industry-rule-catalog/sourceQuote :pol-lewiatan-industry-rule-catalog/retrievedDate :pol-lewiatan-industry-rule-catalog/pageCount :pol-lewiatan-industry-rule-catalog/confidenceLevel])
+    (:invariant "axisType in {'country', 'municipality', 'association'} and cross-axis facts require multi-axis linkage")
+    (:meaning "Ensures that a ComplianceFact's axisType aligns with the structural axis of its linked AssociationMember or country context."))
+
+  (class :pol-lewiatan-industry-rule-catalog/ComplianceFact
+    (:extends [:kotoba/Resource])
+    (:implements [:pol-lewiatan-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :pol-lewiatan-industry-rule-catalog/entityId)
+    (:required [:pol-lewiatan-industry-rule-catalog/entityId :pol-lewiatan-industry-rule-catalog/factStatement :pol-lewiatan-industry-rule-catalog/axisType :pol-lewiatan-industry-rule-catalog/tickNumber :pol-lewiatan-industry-rule-catalog/verifiedDate :pol-lewiatan-industry-rule-catalog/isCrossAxis])
+    (:invariant "no update action permitted on AuditLedgerEntry after initial append")
+    (:meaning "Guarantees that AuditLedgerEntry records are append-only and never modified after creation."))
+
+  (class :pol-lewiatan-industry-rule-catalog/AssociationMember
+    (:extends [:kotoba/Resource])
+    (:implements [:pol-lewiatan-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :pol-lewiatan-industry-rule-catalog/entityId)
+    (:required [:pol-lewiatan-industry-rule-catalog/entityId :pol-lewiatan-industry-rule-catalog/memberName :pol-lewiatan-industry-rule-catalog/membershipType :pol-lewiatan-industry-rule-catalog/joinDate :pol-lewiatan-industry-rule-catalog/activeStatus :pol-lewiatan-industry-rule-catalog/municipalityCode])
+    (:invariant "activeStatus transitions only via register-association-member or deactivate-member actions")
+    (:meaning "Manages the state transitions of AssociationMember records through registration, deactivation, and reactivation."))
+
+  (class :pol-lewiatan-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:pol-lewiatan-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :pol-lewiatan-industry-rule-catalog/entityId)
+    (:required [:pol-lewiatan-industry-rule-catalog/entityId :pol-lewiatan-industry-rule-catalog/actionDescription :pol-lewiatan-industry-rule-catalog/actorId :pol-lewiatan-industry-rule-catalog/timestamp :pol-lewiatan-industry-rule-catalog/previousStateHash :pol-lewiatan-industry-rule-catalog/newStateHash])
+    (:invariant "forall f1, f2: tickNumber(f1) < tickNumber(f2) implies timestamp(f1) <= timestamp(f2)")
+    (:meaning "Ensures datascript tick numbers in ComplianceFact records are strictly monotonically increasing within the catalog."))
+
+  (relation :pol-lewiatan-industry-rule-catalog/ruleHasProvenance
+    (:from :pol-lewiatan-industry-rule-catalog/IndustryRule)
+    (:to :pol-lewiatan-industry-rule-catalog/SourceProvenance)
+    (:foreign-key :pol-lewiatan-industry-rule-catalog/entityId))
+
+  (relation :pol-lewiatan-industry-rule-catalog/ruleGovernsFact
+    (:from :pol-lewiatan-industry-rule-catalog/IndustryRule)
+    (:to :pol-lewiatan-industry-rule-catalog/ComplianceFact)
+    (:foreign-key :pol-lewiatan-industry-rule-catalog/entityId))
+
+  (relation :pol-lewiatan-industry-rule-catalog/memberSubjectToRule
+    (:from :pol-lewiatan-industry-rule-catalog/AssociationMember)
+    (:to :pol-lewiatan-industry-rule-catalog/IndustryRule)
+    (:foreign-key :pol-lewiatan-industry-rule-catalog/entityId))
+
+  (relation :pol-lewiatan-industry-rule-catalog/factAuditedBy
+    (:from :pol-lewiatan-industry-rule-catalog/ComplianceFact)
+    (:to :pol-lewiatan-industry-rule-catalog/AuditLedgerEntry)
+    (:foreign-key :pol-lewiatan-industry-rule-catalog/entityId))
+
+  (relation :pol-lewiatan-industry-rule-catalog/memberHasProvenance
+    (:from :pol-lewiatan-industry-rule-catalog/AssociationMember)
+    (:to :pol-lewiatan-industry-rule-catalog/SourceProvenance)
+    (:foreign-key :pol-lewiatan-industry-rule-catalog/entityId))
+
+  (action :pol-lewiatan-industry-rule-catalog/verify-industry-rule
+    (:target :pol-lewiatan-industry-rule-catalog/IndustryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an industry rule as individually verified against its source provenance and sets the verified flag to true."))
+
+  (action :pol-lewiatan-industry-rule-catalog/record-compliance-fact
+    (:target :pol-lewiatan-industry-rule-catalog/ComplianceFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new compliance fact entry linked to a governing rule and records the datascript tick."))
+
+  (action :pol-lewiatan-industry-rule-catalog/register-association-member
+    (:target :pol-lewiatan-industry-rule-catalog/AssociationMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new member organization to the Konfederacja Lewiatan membership roster with join date and status."))
+
+  (action :pol-lewiatan-industry-rule-catalog/append-audit-entry
+    (:target :pol-lewiatan-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit ledger entry recording a state change with previous and new state hashes."))
+
+  (action :pol-lewiatan-industry-rule-catalog/deactivate-member
+    (:target :pol-lewiatan-industry-rule-catalog/AssociationMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the activeStatus of an association member to false, recording the deactivation in the audit ledger."))
+
+)
