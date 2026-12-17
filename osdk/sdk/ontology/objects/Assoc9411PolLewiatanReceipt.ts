@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRule } from './IndustryRule.js';
-import type { SourceProvenance } from './SourceProvenance.js';
+import type { Assoc9411PolLewiatanSchemeEntry } from './Assoc9411PolLewiatanSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AssociationMember {
+export namespace Assoc9411PolLewiatanReceipt {
   export type PropertyKeys =
-    | 'activeStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'joinDate'
-    | 'memberName'
-    | 'membershipType'
-    | 'municipalityCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applicableRules: IndustryRule.ObjectSet;
-    readonly provenanceRecords: SourceProvenance.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411PolLewiatanSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace AssociationMember {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace AssociationMember {
     /**
      *   property status: active
      *
-     *   display name: 'JoinDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly joinDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberName'
+     *   display name: 'ReceiptId'
      */
-    readonly memberName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MembershipType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly membershipType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MunicipalityCode'
+     *   display name: 'RootCid'
      */
-    readonly municipalityCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace AssociationMember {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AssociationMember, AssociationMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411PolLewiatanReceipt, Assoc9411PolLewiatanReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AssociationMember.Props = keyof AssociationMember.Props,
-  > = $Osdk.Instance<AssociationMember, OPTIONS, K>;
+    K extends keyof Assoc9411PolLewiatanReceipt.Props = keyof Assoc9411PolLewiatanReceipt.Props,
+  > = $Osdk.Instance<Assoc9411PolLewiatanReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AssociationMember.Props = keyof AssociationMember.Props,
+    K extends keyof Assoc9411PolLewiatanReceipt.Props = keyof Assoc9411PolLewiatanReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AssociationMember extends $ObjectTypeDefinition {
+export interface Assoc9411PolLewiatanReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AssociationMember';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc9411PolLewiatanReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AssociationMember.ObjectSet;
-    props: AssociationMember.Props;
-    linksType: AssociationMember.Links;
-    strictProps: AssociationMember.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AssociationMember';
-    description: 'A member organization or entity affiliated with Konfederacja Lewiatan under ISIC 9411.';
-    displayName: 'Association Member';
+    objectSet: Assoc9411PolLewiatanReceipt.ObjectSet;
+    props: Assoc9411PolLewiatanReceipt.Props;
+    linksType: Assoc9411PolLewiatanReceipt.Links;
+    strictProps: Assoc9411PolLewiatanReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411PolLewiatanReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-POL-LEWIATAN.';
+    displayName: 'ASSOC-9411-POL-LEWIATAN Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface AssociationMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableRules: $ObjectMetadata.Link<IndustryRule, true>;
-      provenanceRecords: $ObjectMetadata.Link<SourceProvenance, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411PolLewiatanSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface AssociationMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface AssociationMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JoinDate'
+       *   display name: 'OntologyVerificationState'
        */
-      joinDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberName'
+       *   display name: 'ReceiptId'
        */
-      memberName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipType'
+       *   display name: 'RepositoryAnchorId'
        */
-      membershipType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MunicipalityCode'
+       *   display name: 'RootCid'
        */
-      municipalityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface AssociationMember extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AssociationMember';
+    rid: 'ri.Assoc9411PolLewiatanReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AssociationMember = {
+export const Assoc9411PolLewiatanReceipt = {
   type: 'object',
-  apiName: 'AssociationMember',
+  apiName: 'Assoc9411PolLewiatanReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AssociationMember',
+    rid: 'ri.Assoc9411PolLewiatanReceipt',
   },
-} satisfies AssociationMember & { internalDoNotUseMetadata: { rid: string } } as AssociationMember;
+} satisfies Assoc9411PolLewiatanReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411PolLewiatanReceipt;

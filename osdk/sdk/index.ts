@@ -1,21 +1,16 @@
-export {
-  appendAuditEntry,
-  deactivateMember,
-  recordComplianceFact,
-  registerAssociationMember,
-  verifyIndustryRule,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AssociationMember,
-  AuditLedgerEntry,
-  ComplianceFact,
-  IndustryRule,
-  SourceProvenance,
+  Assoc9411PolLewiatanConceptNode,
+  Assoc9411PolLewiatanCrosswalkEdge,
+  Assoc9411PolLewiatanReceipt,
+  Assoc9411PolLewiatanSchemeEntry,
+  RepositoryAnchor,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
